@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "asOf": "2026-12-02T08:09:01+08:00",
+  "asOf": "2026-12-02T08:10:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 488,
+      "used_mib": 487,
       "total_mib": 955,
-      "available_mib": 467
+      "available_mib": 468
     },
-    "uptimeSec": 1532314,
+    "uptimeSec": 1532374,
     "serviceActive": true,
-    "heartbeatAt": "2026-12-02T08:08:11+08:00",
+    "heartbeatAt": "2026-12-02T08:09:11+08:00",
     "heartbeatAgeSec": 50,
     "runningCommit": "a6aadd01d4fd",
     "deployedCommit": "a6aadd01d4fd",
@@ -28,7 +28,7 @@
       "state": "running",
       "stateLabel": "運行中",
       "lastQuoteAt": null,
-      "lastHeartbeatAt": "2026-12-02T08:08:11+08:00",
+      "lastHeartbeatAt": "2026-12-02T08:09:11+08:00",
       "todayGaps": 15
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-12-02T08:08:10+08:00",
-      "lastHeartbeatAt": "2026-12-02T08:08:11+08:00",
+      "lastQuoteAt": "2026-12-02T08:09:10+08:00",
+      "lastHeartbeatAt": "2026-12-02T08:09:11+08:00",
       "todayGaps": 15
     }
   },
@@ -80,9 +80,9 @@
     {
       "name": "qingfeng-alerts",
       "id": "qingfeng-alerts",
-      "active": true,
-      "startedAt": "2026-12-02T08:09:03+08:00",
-      "nRestarts": 776,
+      "active": false,
+      "startedAt": "2026-12-02T08:09:58+08:00",
+      "nRestarts": 786,
       "label": "警示"
     },
     {
@@ -121,7 +121,7 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-02T08:08:18+08:00",
+      "startedAt": "2026-12-02T08:09:19+08:00",
       "nRestarts": 0,
       "label": "主機狀態"
     },
@@ -129,7 +129,7 @@
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-02T08:09:01+08:00",
+      "startedAt": "2026-12-02T08:10:01+08:00",
       "nRestarts": 0,
       "label": "網站更新"
     },
