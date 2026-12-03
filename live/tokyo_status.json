@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "asOf": "2026-12-03T10:24:01+08:00",
+  "asOf": "2026-12-03T10:25:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 636,
+      "used_mib": 614,
       "total_mib": 955,
-      "available_mib": 319
+      "available_mib": 341
     },
-    "uptimeSec": 1626814,
+    "uptimeSec": 1626874,
     "serviceActive": true,
     "heartbeatAt": "2026-12-03T10:23:59+08:00",
-    "heartbeatAgeSec": 2,
+    "heartbeatAgeSec": 62,
     "runningCommit": "a6aadd01d4fd",
     "deployedCommit": "a6aadd01d4fd",
     "runningSince": "2026-12-02T11:13:53+08:00",
@@ -121,7 +121,7 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-03T10:23:42+08:00",
+      "startedAt": "2026-12-03T10:24:42+08:00",
       "nRestarts": 0,
       "label": "主機狀態"
     },
@@ -129,7 +129,7 @@
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-03T10:24:01+08:00",
+      "startedAt": "2026-12-03T10:25:01+08:00",
       "nRestarts": 0,
       "label": "網站更新"
     },
