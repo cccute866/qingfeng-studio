@@ -855,7 +855,7 @@ function tradePerfHTML(){
     <div class="big" style="margin-top:4px">
       <div><b>${fmtPct(p.equityReturnPct)}</b><span>模擬報酬</span></div>
       <div><b>${fmtPct(p.benchmark0050ReturnPct)}</b><span>0050 同期</span></div>
-      <div><b>${fmtPct(p.benchmarkBtcReturnPct)}</b><span>BTC 同期</span></div>
+      <div><b>${fmtPct(p.benchmarkBtcReturnPct)}</b><span>BTC 同期</span>${periodLabelOf(p.benchmarkBtcPeriodLabel)?`<em>${esc(periodLabelOf(p.benchmarkBtcPeriodLabel))}</em>`:""}</div>
       <div><b>${p.maxDrawdownPct==null?"—":(Number(p.maxDrawdownPct).toFixed(1)+"%")}</b><span>最大回撤</span></div>
     </div>
     <div class="feed-mkt" style="margin-top:8px"><div class="feed-mhd">市場狀態 · 0050 <span class="muted">${esc(vs)}${esc(dist.trim()?dist:"")}</span></div>
@@ -966,6 +966,15 @@ function shortDate(s){
   const m=t.match(/(\d{4})-(\d{2})-(\d{2})/);
   if(m) return Number(m[2])+"/"+Number(m[3]);
   return t.slice(0,10);
+}
+function periodLabelOf(v){
+  return String(v==null?"":v).trim();
+}
+function benchStartText(start){
+  const raw=String(start||"").trim();
+  if(!raw) return "";
+  const d=shortDate(raw);
+  return d? (d+" 起") : "";
 }
 function practiceTradeRows(){
   const p=(D&&D.trade&&D.trade.perf)||{};
@@ -1817,24 +1826,37 @@ function sleevesDonutHTML(sleeves){
 function strategyBookRows(){
   const p=(D&&D.trade&&D.trade.perf)||{};
   const book=p.strategyBook;
-  if(book&&Array.isArray(book.all)&&book.all.length) return book.all;
-  // fallback: sleeves + virtual benches
-  const rows=(p.sleeves||[]).map(s=>({
-    id:s.id||s.name, name:s.name, status:s.status, allocPct:s.targetPct, navPct:s.navPct,
-    market:s.market==="tw"||s.market==="台股"?"台股":(s.market==="crypto"||s.market==="幣圈"?"幣圈":(s.market||"")),
-    bench:false
-  }));
-  (p.benchmarksVirtual||[]).forEach(b=>{
-    const lab=b.id==="BENCH_0050"?"對照：0050":(b.id==="BENCH_BTC"?"對照：BTC":(b.symbol||b.id||"對照線"));
-    rows.push({id:b.id, name:lab, status:"對照線", allocPct:0, navPct:b.returnPct, market:"", bench:true, note:b.note, symbol:b.symbol});
+  let rows;
+  if(book&&Array.isArray(book.all)&&book.all.length) rows=book.all.slice();
+  else {
+    // fallback: sleeves + virtual benches
+    rows=(p.sleeves||[]).map(s=>({
+      id:s.id||s.name, name:s.name, status:s.status, allocPct:s.targetPct, navPct:s.navPct,
+      market:s.market==="tw"||s.market==="台股"?"台股":(s.market==="crypto"||s.market==="幣圈"?"幣圈":(s.market||"")),
+      bench:false
+    }));
+    (p.benchmarksVirtual||[]).forEach(b=>{
+      const lab=b.id==="BENCH_0050"?"對照：0050":(b.id==="BENCH_BTC"?"對照：BTC":(b.symbol||b.id||"對照線"));
+      const st=b.id==="BENCH_BTC"?benchStartText(b.start):"";
+      rows.push({id:b.id, name:st?lab+" "+st:lab, status:"對照線", allocPct:0, navPct:b.returnPct, market:"", bench:true, note:b.note, symbol:b.symbol, start:b.start});
+    });
+  }
+  const starts={};
+  (p.benchmarksVirtual||[]).forEach(b=>{ if(b&&b.id&&b.start) starts[b.id]=b.start; });
+  return rows.map(r=>{
+    if(!r||r.start) return r;
+    const start=starts[r.id]||"";
+    return start?Object.assign({},r,{start}):r;
   });
-  return rows;
 }
 function bookCardHTML(r){
   const bench=!!r.bench || r.status==="對照線";
-  const name=bench
-    ? (r.id==="BENCH_0050"||/0050/.test(String(r.symbol||r.name||""))?"對照：0050":(/BTC/.test(String(r.symbol||r.name||r.id||""))?"對照：BTC":(r.name||"對照線")))
-    : (r.name||"—");
+  const name=(function(){
+    if(!bench) return r.name||"—";
+    const base=r.id==="BENCH_0050"||/0050/.test(String(r.symbol||r.name||""))?"對照：0050":(/BTC/.test(String(r.symbol||r.name||r.id||""))?"對照：BTC":(r.name||"對照線"));
+    const st=/BTC/.test(base)?benchStartText(r.start):"";
+    return st?(base+" "+st):base;
+  })();
   const status=bench?"對照線（不占資金）":(r.status||"—");
   const alloc=bench?"—":(r.allocPct!=null?`${r.allocPct}%`:"—");
   const nav=r.navPct==null?"—":fmtPct(r.navPct);
@@ -2034,7 +2056,7 @@ function invOverviewHTML(p){
   const liveNote=p.liveDataNote?`<div class="muted">${esc(p.liveDataNote)}（台北時間）</div>`:"";
   return `<div class="twall twall-idx" role="group" aria-label="帳戶總覽">
     ${tblkHTML({name:twLab+"累計", value:twMiss?"缺":invFmtPct(tw), num:tw, missing:twMiss, foot:"對照 0050 "+fmtPct(p.benchmark0050ReturnPct), showMiss:true})}
-    ${tblkHTML({name:crLab+"累計", value:crMiss?"缺":invFmtPct(cr), num:cr, missing:crMiss, foot:"對照 BTC "+fmtPct(p.benchmarkBtcReturnPct), showMiss:true})}
+    ${tblkHTML({name:crLab+"累計", value:crMiss?"缺":invFmtPct(cr), num:cr, missing:crMiss, foot:"對照 BTC"+(periodLabelOf(p.benchmarkBtcPeriodLabel)?(" "+periodLabelOf(p.benchmarkBtcPeriodLabel)):"")+" "+fmtPct(p.benchmarkBtcReturnPct), showMiss:true})}
     ${liveNote}
   </div>`;
 }
