@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "asOf": "2026-12-04T22:50:00+08:00",
+  "asOf": "2026-12-04T22:51:00+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 618,
+      "used_mib": 614,
       "total_mib": 955,
-      "available_mib": 337
+      "available_mib": 341
     },
-    "uptimeSec": 1757973,
+    "uptimeSec": 1758034,
     "serviceActive": true,
-    "heartbeatAt": "2026-12-04T22:49:37+08:00",
-    "heartbeatAgeSec": 23,
+    "heartbeatAt": "2026-12-04T22:50:38+08:00",
+    "heartbeatAgeSec": 22,
     "runningCommit": "a6aadd01d4fd",
     "deployedCommit": "a6aadd01d4fd",
     "runningSince": "2026-12-04T19:04:34+08:00",
@@ -28,7 +28,7 @@
       "state": "running",
       "stateLabel": "運行中",
       "lastQuoteAt": "2026-12-04T13:29:56+08:00",
-      "lastHeartbeatAt": "2026-12-04T22:49:37+08:00",
+      "lastHeartbeatAt": "2026-12-04T22:50:38+08:00",
       "todayGaps": 1
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-12-04T22:49:35+08:00",
-      "lastHeartbeatAt": "2026-12-04T22:49:37+08:00",
+      "lastQuoteAt": "2026-12-04T22:50:35+08:00",
+      "lastHeartbeatAt": "2026-12-04T22:50:38+08:00",
       "todayGaps": 1
     }
   },
@@ -121,7 +121,7 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-04T22:49:04+08:00",
+      "startedAt": "2026-12-04T22:50:05+08:00",
       "nRestarts": 0,
       "label": "主機狀態"
     },
@@ -129,7 +129,7 @@
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-04T22:50:00+08:00",
+      "startedAt": "2026-12-04T22:51:00+08:00",
       "nRestarts": 0,
       "label": "網站更新"
     },
