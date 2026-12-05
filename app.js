@@ -2810,7 +2810,8 @@ function marketsBook(fil){
 }
 function brMarketEmpty(fil){
   const b=marketsBook(fil);
-  if((fil==="mtx"||fil==="us") && !b.started) return `<div class="br-empty">尚未開始模擬</div>`;
+  if(fil==="mtx" && !b.started) return `<div class="br-empty">日K模擬在本機跑，東京沒有盤中版；目前還沒有成交紀錄</div>`;
+  if(fil==="us" && !b.started) return `<div class="br-empty">尚未開始模擬</div>`;
   if(fil==="crypto") return `<div class="br-empty">幣圈目前空手</div>`;
   if(fil==="mtx") return `<div class="br-empty">台指期目前空手</div>`;
   if(fil==="us") return `<div class="br-empty">美股目前空手</div>`;
@@ -3238,6 +3239,7 @@ function tradeSummaryHTML(){
   const line=(t.available!==false&&(t.asOf||(t.host||{}).heartbeatAt))?("東京狀態更新時間 "+asOf):"東京主機資料缺";
   return `<div class="public-trade"><h4>東京狀態摘要</h4><div class="muted">${esc(line)}（台北時間）</div>
     <div class="tokyo-markets">${cards}</div>${publicPerfGridHTML()}
+    ${tradeMtxBookHTML()}
     ${tokyoPrivateEntryHTML()}
     <p class="tokyo-note">模擬結果，非投資建議。時間為台北時間。</p></div>`;
 }
@@ -3305,6 +3307,10 @@ function marketClosedInfo(id, d, cal){
 }
 function tokyoMarketCard(m){
   const cz=marketClosedInfo(m&&m.id, tpNow(), (typeof D!=="undefined"&&D&&D.marketCalendar)||{});
+  // P153：台指期在東京沒有盤中版，日K模擬在本機跑；註明並連到交易室台指期帳，免得「尚未開始」看起來像壞掉
+  const isMtx=(m&&m.id)==="mtx";
+  const mtxLocal=isMtx&&!(m&&m.state==="running");
+  const mtxExtra=isMtx?`${mtxLocal?'<p class="tokyo-mkt-note">日K模擬在本機跑，東京沒有盤中版</p>':""}<a class="tokyo-mkt-link" href="#trade-mtx" data-trade-mkt="mtx">看台指期帳</a>`:"";
   if(cz){
     return `<article class="tokyo-mkt closed" data-market="${esc((m&&m.id)||"")}">
     <header class="tokyo-mkt-hd"><span class="tokyo-mkt-name">${esc((m&&m.name)||"缺")}</span>
@@ -3314,10 +3320,17 @@ function tokyoMarketCard(m){
       <div><dt>今天</dt><dd>${esc(cz.reason)}</dd></div>
       <div><dt>下個交易日</dt><dd>${esc(cz.next)}</dd></div>
       <div><dt>今日斷線</dt><dd>不計</dd></div>
-    </dl>
+    </dl>${mtxExtra}
   </article>`;
   }
   const st=tokyoStateInfo(m&&m.state);
+  if(mtxLocal&&m.state!=="stopped"){
+    return `<article class="tokyo-mkt not-started" data-market="mtx">
+    <header class="tokyo-mkt-hd"><span class="tokyo-mkt-name">${esc((m&&m.name)||"台指期")}</span>
+      <span class="tokyo-state not-started"><i data-shape="dash" aria-hidden="true"></i>本機日K模擬</span>
+    </header>${mtxExtra}
+  </article>`;
+  }
   const label=(m&&m.stateLabel)||st.label;
   const quote=(m&&m.state==="not_started")?"缺":tokyoTimeText(m&&m.lastQuoteAt);
   const beat=(m&&m.state==="not_started")?"缺":tokyoTimeText(m&&m.lastHeartbeatAt);
@@ -3331,8 +3344,42 @@ function tokyoMarketCard(m){
       <div><dt>最後報價</dt><dd>${esc(quote)}</dd></div>
       <div><dt>最後心跳</dt><dd>${esc(beat)}</dd></div>
       <div><dt>今日斷線</dt><dd>${esc(gaps)}</dd></div>
-    </dl>
+    </dl>${mtxExtra}
   </article>`;
+}
+// P153：交易室摘要裡的台指期帳（公開頁讀 perf.mtxBook；私人頁讀 marketsBooks.mtx）
+function tradeMtxBookHTML(){
+  const tr=(typeof D!=="undefined"&&D&&D.trade)||{};
+  const mb=tr.marketsBooks||(tr.perf&&tr.perf.marketsBooks)||{};
+  const b=(mb&&mb.mtx)||(tr.perf&&tr.perf.mtxBook)||{};
+  const num=v=>(v==null||v===""||!isFinite(Number(v)))?null:Number(v);
+  const note='<p class="tokyo-note">日K模擬在本機跑，東京沒有盤中版。模擬結果，非投資建議。</p>';
+  let body;
+  if(!b.started){
+    body=`<p class="muted">日K模擬在本機跑，東京沒有盤中版；目前還沒有成交紀錄。</p>`;
+  }else{
+    const r=num(b.equityReturnPct);
+    const rTxt=r==null?"缺":((r>0?"+":"")+r+"%");
+    body=`<dl class="tokyo-dl">
+      <div><dt>持倉</dt><dd>${esc(String(num(b.positionCount)||0))} 筆</dd></div>
+      <div><dt>已平倉</dt><dd>${esc(String(num(b.closedTrades)||0))} 筆</dd></div>
+      <div><dt>累計報酬</dt><dd>${esc(rTxt)}</dd></div>
+    </dl>${note}`;
+  }
+  return `<section class="tokyo-mtx-book" id="trade-mtx" aria-label="台指期帳"><h4>台指期帳（本機日K模擬）</h4>${body}</section>`;
+}
+// 點「看台指期帳」：打開交易室並捲到台指期帳；私人頁交易室篩選同步切到台指期
+if(typeof document!=="undefined"&&document.addEventListener){
+  document.addEventListener("click",e=>{
+    const a=e.target&&e.target.closest&&e.target.closest("[data-trade-mkt]");
+    if(!a) return;
+    e.preventDefault(); e.stopPropagation();
+    const mkt=a.dataset.tradeMkt||"mtx";
+    posMktFilter=mkt;
+    if(!document.querySelector("#sheetbody #trade-"+mkt)) openFloor("trade");
+    const tgt=document.querySelector("#sheetbody #trade-"+mkt)||document.getElementById("trade-"+mkt);
+    if(tgt&&tgt.scrollIntoView) tgt.scrollIntoView({block:"start",behavior:reduceMotion()?"auto":"smooth"});
+  },true);
 }
 function tokyoPctText(v){
   if(v==null||v==="") return "缺";
@@ -3651,7 +3698,7 @@ function tokyoPanelHTML(){
       ${tokyoPrivateEntryHTML()}
     </div>
     <div class="tokyo-markets">${cards}</div>
-    <p class="tokyo-note">模擬結果，非投資建議。尚未在主機上即時跑的市場顯示「尚未開始」；台股、台指期遇週末、國定假日或颱風停止交易顯示「休市」。績效看下方「交易室」。時間為台北時間。</p>`;
+    <p class="tokyo-note">模擬結果，非投資建議。尚未在主機上即時跑的市場顯示「尚未開始」；台指期是本機日K模擬，東京沒有盤中版；台股、台指期遇週末、國定假日或颱風停止交易顯示「休市」。績效看下方「交易室」。時間為台北時間。</p>`;
 }
 function renderTokyoPanel(){
   const el=document.getElementById("tokyo-panel");

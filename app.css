@@ -710,6 +710,11 @@ button.wl-row:active{background:#ffffff08}
 }
 .tokyo-private{display:flex;align-items:center;justify-content:center;min-height:44px;margin:10px 0 0;padding:10px 12px;box-sizing:border-box;border-radius:12px;text-decoration:none;color:#ffe9a8;border:1px solid #C9A22766;background:#1a160ee8;font-size:14px;font-weight:700;text-align:center;line-height:1.3}
 .tokyo-private span{pointer-events:none}
+/* P153：台指期格註記與「看台指期帳」連結（觸控區 ≥44px） */
+.tokyo-mkt-note{margin:6px 0 0;font-size:12px;color:var(--c-meta);line-height:1.4}
+.tokyo-mkt-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 0;padding:8px 10px;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:#0b121a;color:var(--jade);font-size:13px;font-weight:700;text-decoration:none;text-align:center;line-height:1.3}
+.tokyo-mtx-book{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;scroll-margin-top:12px}
+.tokyo-mtx-book h4{margin:0 0 6px}
 
 .tokyo-perf{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .tokyo-perf-hd{font-size:13px;font-weight:700;color:var(--text);margin:0 0 6px}
