@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "asOf": "2026-12-12T19:03:03+08:00",
+  "asOf": "2026-12-12T19:04:00+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 642,
+      "used_mib": 622,
       "total_mib": 955,
-      "available_mib": 313
+      "available_mib": 333
     },
-    "uptimeSec": 2435557,
+    "uptimeSec": 2435614,
     "serviceActive": false,
-    "heartbeatAt": "2026-12-12T19:02:53+08:00",
-    "heartbeatAgeSec": 10,
+    "heartbeatAt": "2026-12-12T19:03:52+08:00",
+    "heartbeatAgeSec": 8,
     "runningCommit": "2c71c9ea71f5",
     "deployedCommit": "25b36e44b884",
     "runningSince": "2026-12-09T14:31:50+08:00",
@@ -28,7 +28,7 @@
       "state": "stopped",
       "stateLabel": "已停止",
       "lastQuoteAt": null,
-      "lastHeartbeatAt": "2026-12-12T19:02:53+08:00",
+      "lastHeartbeatAt": "2026-12-12T19:03:52+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -55,7 +55,7 @@
       "state": "stopped",
       "stateLabel": "已停止",
       "lastQuoteAt": "2026-12-12T19:02:52+08:00",
-      "lastHeartbeatAt": "2026-12-12T19:02:53+08:00",
+      "lastHeartbeatAt": "2026-12-12T19:03:52+08:00",
       "todayGaps": 0
     }
   },
@@ -129,7 +129,7 @@
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-12T19:03:01+08:00",
+      "startedAt": "2026-12-12T19:04:00+08:00",
       "nRestarts": 0,
       "label": "網站更新"
     },
