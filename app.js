@@ -248,7 +248,7 @@ function buildTower(){
       <div class="floor-chrome"><div class="plate"><span class="no">${f.no}</span>${iconSVG(f.id)}<span class="plate-txt"><span class="nm">${f.name}</span><span class="who">${esc(f.who)}</span></span></div>
       <div class="bubble"><span class="dot"></span><b></b><span class="t"></span></div></div>
       <div class="fviz" aria-hidden="true"></div>
-      ${f.id==="lobby"?'<div class="lobby-sign"><a class="btn play-link" target="_blank" rel="noopener" href="#">進入遊戲</a></div>':""}
+      ${f.id==="lobby"?'<div class="lobby-sign"><a class="btn play-link" target="_blank" rel="noopener" href="https://cccute866.github.io/ro-survivors-github-page/">玩 RO Survivors</a></div>':""}
       </div>`;
     el.addEventListener("click",e=>{if(e.target.closest(".hit,.btn"))return;openFloor(f.id);});
     el.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===el)openFloor(f.id);});
@@ -1372,7 +1372,7 @@ function playEntranceHTML(opts){
   const g=(D&&D.game)||{};
   const hi=todayHighlights(4);
   // opts.btn===false：1F 主圖已有 lobby-sign「進入遊戲」，卡片不再重複
-  const btn=(opts&&opts.btn===false)?"":`<a class="btn" target="_blank" rel="noopener" href="${esc(g.url||"#")}">進入遊戲</a>`;
+  const btn=(opts&&opts.btn===false)?"":`<a class="btn" target="_blank" rel="noopener" href="${esc(g.url||"#")}">玩 ${esc(g.name||"RO Survivors")}</a>`;
   return `<div class="play"><div class="ver">目前版本 <b>${esc(g.version||"—")}</b><div class="today-hi"><span class="today-hi-k">今日亮點</span> ${esc(hi)}</div></div>${btn}</div>`;
 }
 function decisionsByFloor(){
@@ -3713,7 +3713,7 @@ function renderFloors(){for(const f of FLOORS){const F=floorsEl[f.id],s=floorSta
   if(b){b.querySelector(".dot").className="dot "+s.cat;b.querySelector("b").textContent=s.label;b.querySelector(".t").textContent=noemo(s.text);}
   const fv=F.el.querySelector(".fviz"); if(fv) fv.innerHTML=D?floorVizHTML(f.id):"";
   if(f.id==="director"&&D){const a=usageAlert();F.el.classList.toggle("usage-alert",a.level==="red");F.el.classList.toggle("usage-warn",a.level==="yellow");F.el.classList.toggle("usage-stale",a.level==="gray");}}
-  if(D&&D.game) document.querySelectorAll(".play-link").forEach(a=>{a.href=D.game.url;a.textContent="進入遊戲 "+D.game.version;});
+  if(D&&D.game) document.querySelectorAll(".play-link").forEach(a=>{a.href=D.game.url;a.textContent="玩 "+(D.game.name||"RO Survivors");});
   if(typeof renderDeskSigns==="function") renderDeskSigns();
   for(const id in chars){const t=chars[id].btn.querySelector(".stale-tag");if(t){const st=staleOf(id);t.hidden=!st;chars[id].btn.classList.toggle("stale",!!st);if(st)t.title=staleText(st);}}
 }
@@ -4036,7 +4036,7 @@ function renderBoard(){
     ? `<button type="button" class="hint-card muted" id="hint-usage"><span class="hint-ico">⚡</span><span>${esc(a.short||"網站資料停更")}</span><span class="hint-go">9F</span></button>`
     : "";
   const g=(D&&D.game)||{};
-  const playLine=`<div class="play-line"><span>版本 <b>${esc(g.version||"—")}</b></span>${g.url?`<a class="btn play-mini" target="_blank" rel="noopener" href="${esc(g.url)}">進入遊戲</a>`:""}</div>`;
+  const playLine=`<div class="play-line"><span>版本 <b>${esc(g.version||"—")}</b></span>${g.url?`<a class="btn play-mini" target="_blank" rel="noopener" href="${esc(g.url)}">玩 ${esc(g.name||"RO Survivors")}</a>`:""}</div>`;
   const wall=(D&&D.deptWall)||{};
   const br=wall.board||{};
   board.innerHTML=`${decHint}${usageHint}
