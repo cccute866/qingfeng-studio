@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "asOf": "2026-12-16T15:54:04+08:00",
+  "asOf": "2026-12-16T15:55:06+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 391,
+      "used_mib": 622,
       "total_mib": 955,
-      "available_mib": 564
+      "available_mib": 333
     },
-    "uptimeSec": 2769818,
-    "serviceActive": false,
-    "heartbeatAt": "2026-12-16T13:36:46+08:00",
-    "heartbeatAgeSec": 8238,
+    "uptimeSec": 2769880,
+    "serviceActive": true,
+    "heartbeatAt": "2026-12-16T15:54:58+08:00",
+    "heartbeatAgeSec": 8,
     "runningCommit": "a2b0e93cb8ba",
     "deployedCommit": "a2b0e93cb8ba",
-    "runningSince": "2026-12-16T13:34:43+08:00",
+    "runningSince": "2026-12-16T15:54:11+08:00",
     "versionMatch": true,
     "versionLabel": "一致"
   },
@@ -25,10 +25,10 @@
     "tw": {
       "id": "tw",
       "name": "台股",
-      "state": "stopped",
-      "stateLabel": "已停止",
+      "state": "running",
+      "stateLabel": "運行中",
       "lastQuoteAt": "2026-12-16T13:28:55+08:00",
-      "lastHeartbeatAt": "2026-12-16T13:36:46+08:00",
+      "lastHeartbeatAt": "2026-12-16T15:54:58+08:00",
       "todayGaps": 17
     },
     "us": {
@@ -52,10 +52,10 @@
     "crypto": {
       "id": "crypto",
       "name": "幣圈",
-      "state": "stopped",
-      "stateLabel": "已停止",
-      "lastQuoteAt": "2026-12-16T13:37:43+08:00",
-      "lastHeartbeatAt": "2026-12-16T13:36:46+08:00",
+      "state": "running",
+      "stateLabel": "運行中",
+      "lastQuoteAt": "2026-12-16T15:54:11+08:00",
+      "lastHeartbeatAt": "2026-12-16T15:54:58+08:00",
       "todayGaps": 17
     }
   },
@@ -64,9 +64,9 @@
     {
       "name": "qingfeng-intraday",
       "id": "qingfeng-intraday",
-      "active": false,
-      "startedAt": "2026-12-16T13:39:55+08:00",
-      "nRestarts": 25,
+      "active": true,
+      "startedAt": "2026-12-16T15:54:10+08:00",
+      "nRestarts": 0,
       "label": "盤中交易"
     },
     {
@@ -80,9 +80,9 @@
     {
       "name": "qingfeng-alerts",
       "id": "qingfeng-alerts",
-      "active": false,
-      "startedAt": "2026-12-16T13:39:59+08:00",
-      "nRestarts": 21,
+      "active": true,
+      "startedAt": "2026-12-16T15:54:10+08:00",
+      "nRestarts": 0,
       "label": "警示"
     },
     {
@@ -105,7 +105,7 @@
       "name": "qingfeng-dailybars-tw",
       "id": "qingfeng-dailybars-tw",
       "active": false,
-      "startedAt": "2026-12-16T14:10:15+08:00",
+      "startedAt": "2026-12-16T15:54:43+08:00",
       "nRestarts": 0,
       "label": "台股日K"
     },
@@ -121,7 +121,7 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-16T15:54:04+08:00",
+      "startedAt": "2026-12-16T15:55:06+08:00",
       "nRestarts": 0,
       "label": "主機狀態"
     },
@@ -129,7 +129,7 @@
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-16T15:54:01+08:00",
+      "startedAt": "2026-12-16T15:55:02+08:00",
       "nRestarts": 0,
       "label": "網站更新"
     },
