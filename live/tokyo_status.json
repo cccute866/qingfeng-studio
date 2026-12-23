@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asOf": "2026-12-23T23:59:01+08:00",
+  "asOf": "2026-12-24T00:00:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
@@ -11,9 +11,9 @@
       "total_mib": 955,
       "available_mib": 306
     },
-    "uptimeSec": 3403714,
+    "uptimeSec": 3403775,
     "serviceActive": true,
-    "heartbeatAt": "2026-12-23T23:58:12+08:00",
+    "heartbeatAt": "2026-12-23T23:59:12+08:00",
     "heartbeatAgeSec": 49,
     "runningCommit": "2499b96a3833",
     "deployedCommit": "2499b96a3833",
@@ -27,8 +27,8 @@
       "name": "台股",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-12-23T13:05:37+08:00",
-      "lastHeartbeatAt": "2026-12-23T23:58:12+08:00",
+      "lastQuoteAt": null,
+      "lastHeartbeatAt": "2026-12-23T23:59:12+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-12-23T23:58:09+08:00",
-      "lastHeartbeatAt": "2026-12-23T23:58:12+08:00",
+      "lastQuoteAt": null,
+      "lastHeartbeatAt": "2026-12-23T23:59:12+08:00",
       "todayGaps": 0
     }
   },
@@ -140,7 +140,7 @@
       "timerActive": true,
       "nextRunAt": "2026-12-24T14:10:35+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 12/24 14:10）"
+      "statusLabel": "已完成（下次 14:10）"
     },
     {
       "name": "qingfeng-dailybars-crypto",
@@ -156,39 +156,39 @@
       "timerActive": true,
       "nextRunAt": "2026-12-24T08:05:54+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 12/24 08:05）"
+      "statusLabel": "已完成（下次 08:05）"
     },
     {
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-23T23:58:38+08:00",
+      "startedAt": "2026-12-23T23:59:41+08:00",
       "nRestarts": 0,
       "label": "主機狀態",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-23T23:58:43+08:00",
+      "finishedAt": "2026-12-23T23:59:47+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-23T23:59:43+08:00",
+      "nextRunAt": "2026-12-24T00:00:47+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 23:59）"
+      "statusLabel": "已完成（下次 00:00）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-23T23:59:01+08:00",
+      "startedAt": "2026-12-24T00:00:01+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-23T23:58:14+08:00",
+      "finishedAt": "2026-12-23T23:59:16+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-23T23:59:14+08:00",
+      "nextRunAt": "2026-12-24T00:00:16+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 23:59）"
+      "statusLabel": "已完成（下次 00:00）"
     },
     {
       "name": "qingfeng-p22-cleanup",
@@ -217,7 +217,7 @@
       "timerActive": true,
       "nextRunAt": "2026-12-24T18:20:40+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 12/24 18:20）"
+      "statusLabel": "已完成（下次 18:20）"
     },
     {
       "name": "qingfeng-okx-funding",
@@ -233,7 +233,7 @@
       "timerActive": true,
       "nextRunAt": "2026-12-24T00:06:49+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 12/24 00:06）"
+      "statusLabel": "已完成（下次 00:06）"
     },
     {
       "name": "qingfeng-inst-slim",
@@ -249,7 +249,7 @@
       "timerActive": true,
       "nextRunAt": "2026-12-24T18:26:42+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 12/24 18:26）"
+      "statusLabel": "已完成（下次 18:26）"
     }
   ],
   "caches": [
@@ -259,7 +259,7 @@
       "state": "ok",
       "stateLabel": "正常",
       "updated": "2026-12-23",
-      "needOnOrAfter": "2026-12-22",
+      "needOnOrAfter": "2026-12-23",
       "unit": "qingfeng-special-lists",
       "ticket": "#514/#561"
     },
@@ -269,7 +269,7 @@
       "state": "ok",
       "stateLabel": "正常",
       "updated": "2026-12-23",
-      "needOnOrAfter": "2026-12-22",
+      "needOnOrAfter": "2026-12-23",
       "unit": "qingfeng-okx-funding",
       "ticket": "#562"
     },
@@ -279,7 +279,7 @@
       "state": "ok",
       "stateLabel": "正常",
       "updated": "2026-12-23",
-      "needOnOrAfter": "2026-12-22",
+      "needOnOrAfter": "2026-12-23",
       "unit": "qingfeng-inst-slim",
       "ticket": "#562"
     },
@@ -288,7 +288,7 @@
       "label": "磁碟水位",
       "state": "red",
       "stateLabel": "紅燈",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "needOnOrAfter": null,
       "ticket": "#571"
     }
