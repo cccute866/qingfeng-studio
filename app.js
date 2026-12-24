@@ -3479,14 +3479,19 @@ function tokyoPublicServices(list){
 function tokyoServiceKind(s){
   const type=String((s&&(s.type||s.Type))||"").toLowerCase();
   if(type==="oneshot"||type==="timer"||type==="oneshot-timer") return "oneshot";
-  if(type==="resident"||type==="simple"||type==="service") return "resident";
+  if(type==="resident"||type==="simple"||type==="notify"||type==="service") return "resident";
   const id=String((s&&s.id)||(s&&s.name)||"").toLowerCase().replace(/\.service$/,"");
   const label=String((s&&s.label)||"");
   const oneshot={
     "qingfeng-dailybars-tw":1,"dailybars-tw":1,"台股日K":1,
     "qingfeng-dailybars-crypto":1,"dailybars-crypto":1,"幣圈日K":1,
     "qingfeng-tokyo-status":1,"tokyo-status":1,"主機狀態":1,
-    "qingfeng-tokyo-site-push":1,"tokyo-site-push":1,"網站更新":1
+    "qingfeng-tokyo-site-push":1,"tokyo-site-push":1,"網站更新":1,
+    "qingfeng-special-lists":1,"special-lists":1,"處置名單":1,
+    "qingfeng-inst-slim":1,"inst-slim":1,"法人資料":1,
+    "qingfeng-okx-funding":1,"okx-funding":1,"資金費率":1,
+    "qingfeng-disk-watermark":1,"disk-watermark":1,"磁碟水位":1,
+    "qingfeng-raw-retention":1,"raw-retention":1,"原始檔壓縮":1
   };
   if(oneshot[id]||oneshot[label]) return "oneshot";
   return "resident";
@@ -3510,24 +3515,45 @@ function tokyoOneshotKey(s){
   if(id==="qingfeng-dailybars-crypto"||id==="dailybars-crypto"||label==="幣圈日K") return "crypto-bars";
   if(id==="qingfeng-tokyo-status"||id==="tokyo-status"||label==="主機狀態") return "status";
   if(id==="qingfeng-tokyo-site-push"||id==="tokyo-site-push"||label==="網站更新") return "site-push";
+  if(id==="qingfeng-special-lists"||id==="special-lists"||label==="處置名單") return "special-lists";
+  if(id==="qingfeng-inst-slim"||id==="inst-slim"||label==="法人資料") return "inst-slim";
+  if(id==="qingfeng-okx-funding"||id==="okx-funding"||label==="資金費率") return "okx-funding";
+  if(id==="qingfeng-disk-watermark"||id==="disk-watermark"||label==="磁碟水位") return "disk-watermark";
+  if(id==="qingfeng-raw-retention"||id==="raw-retention"||label==="原始檔壓縮") return "raw-retention";
   return "oneshot";
 }
 function tokyoLastExpectedMs(key, nowMs){
   const p=tokyoTpeParts(nowMs);
-  if(key==="crypto-bars"){
-    const today=tokyoTpeMs(p.y,p.mo,p.da,8,5);
-    if(nowMs>=today) return today;
-    return today-86400e3;
+  const dailySlots={
+    "crypto-bars":[[8,5]],
+    "okx-funding":[[16,5],[8,5],[0,5]],
+    "raw-retention":[[0,40]]
+  };
+  if(dailySlots[key]){
+    let t=nowMs;
+    for(let i=0;i<3;i++){
+      const q=tokyoTpeParts(t);
+      for(const sl of dailySlots[key]){
+        const cand=tokyoTpeMs(q.y,q.mo,q.da,sl[0],sl[1]);
+        if(nowMs>=cand) return cand;
+      }
+      t=tokyoTpeMs(q.y,q.mo,q.da,0,0)-1000;
+    }
   }
-  if(key==="tw-bars"){
+  const wdSlots={
+    "tw-bars":[[17,30],[14,10]],
+    "special-lists":[[21,20],[18,20]],
+    "inst-slim":[[21,25],[18,25]]
+  };
+  if(wdSlots[key]){
     let t=nowMs;
     for(let i=0;i<12;i++){
       const q=tokyoTpeParts(t);
       if(q.wd>=1&&q.wd<=5){
-        const t1730=tokyoTpeMs(q.y,q.mo,q.da,17,30);
-        const t1410=tokyoTpeMs(q.y,q.mo,q.da,14,10);
-        if(nowMs>=t1730) return t1730;
-        if(nowMs>=t1410) return t1410;
+        for(const sl of wdSlots[key]){
+          const cand=tokyoTpeMs(q.y,q.mo,q.da,sl[0],sl[1]);
+          if(nowMs>=cand) return cand;
+        }
       }
       t=tokyoTpeMs(q.y,q.mo,q.da,0,0)-1000;
     }
@@ -3537,9 +3563,15 @@ function tokyoLastExpectedMs(key, nowMs){
 function tokyoOneshotOverdue(s, nowMs){
   nowMs=nowMs==null?Date.now():nowMs;
   const key=tokyoOneshotKey(s);
-  const ts=typeof parseTPSec==="function"?parseTPSec(s&&s.startedAt):NaN;
+  const ref=(s&&s.finishedAt)||(s&&s.startedAt);
+  const ts=typeof parseTPSec==="function"?parseTPSec(ref):NaN;
   if(key==="status"||key==="site-push"){
     const slack=15*60*1000;
+    if(isNaN(ts)) return true;
+    return (nowMs-ts)>slack;
+  }
+  if(key==="disk-watermark"){
+    const slack=30*60*1000;
     if(isNaN(ts)) return true;
     return (nowMs-ts)>slack;
   }
@@ -3548,7 +3580,7 @@ function tokyoOneshotOverdue(s, nowMs){
   const slack=2*3600*1000;
   if(nowMs<expected+slack) return false;
   if(isNaN(ts)) return true;
-  return ts<expected-1000;
+  return ts<expected-60*1000;
 }
 function tokyoServicePresentation(s){
   const kind=tokyoServiceKind(s);
@@ -3556,9 +3588,21 @@ function tokyoServicePresentation(s){
   const since=s&&s.startedAt?tokyoTimeText(s.startedAt,true,true):"缺";
   const resultOk=tokyoResultIsSuccess(s);
   if(kind==="oneshot"){
+    const exitRaw=s&&(s.execMainStatus!=null?s.execMainStatus:s.ExecMainStatus);
+    const exitBad=exitRaw!=null&&exitRaw!==""&&Number(exitRaw)!==0;
+    const timerOff=s&&s.timerActive===false;
+    const backendFail=s&&s.status==="fail";
     const overdue=tokyoOneshotOverdue(s);
-    if(resultOk===false||overdue){
-      return {status:overdue&&resultOk!==false?"逾期":"失敗",cls:"stopped",shape:"square",timeLabel:"最近執行",value:since,bad:true};
+    if(resultOk===false||exitBad||timerOff||overdue||backendFail){
+      const lbl=(resultOk===false||exitBad)?"失敗":(timerOff?"排程停用":(overdue?"逾期":((s&&s.statusLabel)||"失敗")));
+      return {status:lbl,cls:"stopped",shape:"square",timeLabel:"最近執行",value:since,bad:true};
+    }
+    if(s&&(s.nextRunAt||s.status==="ok"||resultOk===true)){
+      let okLbl="";
+      if(s.statusLabel&&String(s.statusLabel).startsWith("已完成")) okLbl=String(s.statusLabel);
+      else if(s.nextRunAt) okLbl="已完成（下次 "+tokyoTimeCompact(s.nextRunAt)+"）";
+      else okLbl="已完成";
+      return {status:okLbl,cls:"running",shape:"dot",timeLabel:"下次排程",value:okLbl,bad:false};
     }
     if(since==="缺"){
       return {status:"缺",cls:"not-started",shape:"dash",timeLabel:"最近執行",value:"缺",bad:false};
@@ -3632,10 +3676,18 @@ function tokyoOpsHTML(){
     const time=s.startedAt?tokyoTimeCompact(s.startedAt):(view.value||"缺");
     const compact=time.includes(":")||time==="缺"?time:tokyoTimeCompact(s.startedAt);
     const key="oneshot-"+i+"-"+(s.label||i);
+    if(view.cls==="running"){
+      return {s,view,row:tokyoDlRow(key,s.label||"程式",view.status,{kind:"text",bad:false,prefix:tokyoStateMark(view)})};
+    }
+    if(view.bad){
+      const errTxt=compact!=="缺"?(view.status+"（"+compact+"）"):view.status;
+      return {s,view,row:tokyoDlRow(key,s.label||"程式",errTxt,{kind:"text",bad:true,prefix:tokyoStateMark(view)})};
+    }
     return {s,view,row:tokyoDlRow(key,s.label||"程式",compact,{kind:"time",bad:view.bad})};
   });
   const anySchedBad=oneViews.some(x=>x.view.bad);
-  const schedStatus=anySchedBad?{cls:"stopped",shape:"square",label:oneViews.some(x=>x.view.status==="失敗")?"失敗":"逾期"}:{cls:"executed",shape:"bar",label:"已執行"};
+  const hasRichOneshot=oneViews.some(x=>x.s&&(x.s.nextRunAt||x.s.status==="ok"));
+  const schedStatus=anySchedBad?{cls:"stopped",shape:"square",label:oneViews.some(x=>x.view.status==="失敗")?"失敗":(oneViews.some(x=>x.view.status==="排程停用")?"排程停用":"逾期")}:(hasRichOneshot?{cls:"running",shape:"dot",label:"正常"}:{cls:"executed",shape:"bar",label:"已執行"});
   const count=exp.count==null?"缺":(String(exp.count)+" 筆");
   const twUse=exp.twUsagePct==null?"缺":tokyoPctText(exp.twUsagePct);
   const crUse=exp.cryptoUsagePct==null?"缺":tokyoPctText(exp.cryptoUsagePct);
