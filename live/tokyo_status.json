@@ -1,20 +1,25 @@
 {
   "schema": 1,
-  "asOf": "2026-11-12T16:41:01+08:00",
+  "asOf": "2026-12-25T07:36:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 462,
+      "used_mib": 609,
       "total_mib": 955,
-      "available_mib": 493
+      "available_mib": 346
     },
-    "uptimeSec": 22144,
+    "uptimeSec": 3517534,
     "serviceActive": true,
-    "heartbeatAt": "2026-11-12T16:40:37+08:00",
-    "heartbeatAgeSec": 24
+    "heartbeatAt": "2026-12-25T07:35:42+08:00",
+    "heartbeatAgeSec": 19,
+    "runningCommit": "2499b96a3833",
+    "deployedCommit": "2499b96a3833",
+    "runningSince": "2026-12-23T22:13:08+08:00",
+    "versionMatch": true,
+    "versionLabel": "一致"
   },
   "markets": {
     "tw": {
@@ -22,9 +27,9 @@
       "name": "台股",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-11-12T13:29:01+08:00",
-      "lastHeartbeatAt": "2026-11-12T16:40:37+08:00",
-      "todayGaps": 1
+      "lastQuoteAt": null,
+      "lastHeartbeatAt": "2026-12-25T07:35:42+08:00",
+      "todayGaps": 0
     },
     "us": {
       "id": "us",
@@ -49,10 +54,243 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-11-12T16:40:36+08:00",
-      "lastHeartbeatAt": "2026-11-12T16:40:37+08:00",
-      "todayGaps": 1
+      "lastQuoteAt": "2026-12-25T07:35:39+08:00",
+      "lastHeartbeatAt": "2026-12-25T07:35:42+08:00",
+      "todayGaps": 0
     }
   },
-  "disclaimer": "模擬結果，非投資建議"
+  "disclaimer": "模擬結果，非投資建議",
+  "services": [
+    {
+      "name": "qingfeng-intraday",
+      "id": "qingfeng-intraday",
+      "active": true,
+      "startedAt": "2026-12-23T22:13:08+08:00",
+      "nRestarts": 0,
+      "label": "盤中交易",
+      "type": "simple",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "ok",
+      "statusLabel": "在跑"
+    },
+    {
+      "name": "qingfeng-tgbot",
+      "id": "qingfeng-tgbot",
+      "active": true,
+      "startedAt": "2026-12-23T22:11:33+08:00",
+      "nRestarts": 0,
+      "label": "通知",
+      "type": "simple",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "ok",
+      "statusLabel": "在跑"
+    },
+    {
+      "name": "qingfeng-alerts",
+      "id": "qingfeng-alerts",
+      "active": true,
+      "startedAt": "2026-12-23T22:11:41+08:00",
+      "nRestarts": 0,
+      "label": "警示",
+      "type": "simple",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "ok",
+      "statusLabel": "在跑"
+    },
+    {
+      "name": "qingfeng-ledger-view",
+      "id": "qingfeng-ledger-view",
+      "active": true,
+      "startedAt": "2026-11-28T09:39:15+08:00",
+      "nRestarts": 0,
+      "label": "帳本頁",
+      "type": "simple",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "ok",
+      "statusLabel": "在跑"
+    },
+    {
+      "name": "qingfeng-intraday-watchdog",
+      "id": "qingfeng-intraday-watchdog",
+      "active": false,
+      "startedAt": null,
+      "nRestarts": 0,
+      "label": "盤中看守",
+      "type": "simple",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "fail",
+      "statusLabel": "未在跑"
+    },
+    {
+      "name": "qingfeng-dailybars-tw",
+      "id": "qingfeng-dailybars-tw",
+      "active": false,
+      "startedAt": "2026-12-24T17:30:40+08:00",
+      "nRestarts": 0,
+      "label": "台股日K",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-24T17:33:32+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T14:10:54+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 14:10）"
+    },
+    {
+      "name": "qingfeng-dailybars-crypto",
+      "id": "qingfeng-dailybars-crypto",
+      "active": false,
+      "startedAt": "2026-12-24T08:05:55+08:00",
+      "nRestarts": 0,
+      "label": "幣圈日K",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-24T08:07:14+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T08:05:07+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 08:05）"
+    },
+    {
+      "name": "qingfeng-tokyo-status",
+      "id": "qingfeng-tokyo-status",
+      "active": false,
+      "startedAt": "2026-12-25T07:35:54+08:00",
+      "nRestarts": 0,
+      "label": "主機狀態",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-25T07:35:59+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T07:36:59+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 07:36）"
+    },
+    {
+      "name": "qingfeng-tokyo-site-push",
+      "id": "qingfeng-tokyo-site-push",
+      "active": false,
+      "startedAt": "2026-12-25T07:36:01+08:00",
+      "nRestarts": 0,
+      "label": "網站更新",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-25T07:35:14+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T07:36:14+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 07:36）"
+    },
+    {
+      "name": "qingfeng-p22-cleanup",
+      "id": "qingfeng-p22-cleanup",
+      "active": false,
+      "startedAt": null,
+      "nRestarts": 0,
+      "label": "定期清理",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "status": "ok",
+      "statusLabel": "已完成"
+    },
+    {
+      "name": "qingfeng-special-lists",
+      "id": "qingfeng-special-lists",
+      "active": false,
+      "startedAt": "2026-12-24T21:20:42+08:00",
+      "nRestarts": 0,
+      "label": "處置名單",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-24T21:20:51+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T18:20:14+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 18:20）"
+    },
+    {
+      "name": "qingfeng-okx-funding",
+      "id": "qingfeng-okx-funding",
+      "active": false,
+      "startedAt": "2026-12-25T00:06:29+08:00",
+      "nRestarts": 0,
+      "label": "資金費率",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-25T00:06:29+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T08:06:12+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 08:06）"
+    },
+    {
+      "name": "qingfeng-inst-slim",
+      "id": "qingfeng-inst-slim",
+      "active": false,
+      "startedAt": "2026-12-24T21:26:42+08:00",
+      "nRestarts": 0,
+      "label": "法人資料",
+      "type": "oneshot",
+      "result": "success",
+      "execMainStatus": 0,
+      "finishedAt": "2026-12-24T21:26:44+08:00",
+      "timerActive": true,
+      "nextRunAt": "2026-12-25T18:25:57+08:00",
+      "status": "ok",
+      "statusLabel": "已完成（下次 18:25）"
+    }
+  ],
+  "caches": [
+    {
+      "id": "disposal_periods",
+      "label": "處置名單",
+      "state": "ok",
+      "stateLabel": "正常",
+      "updated": "2026-12-24",
+      "needOnOrAfter": "2026-12-24",
+      "unit": "qingfeng-special-lists",
+      "ticket": "#514/#561"
+    },
+    {
+      "id": "funding_btc",
+      "label": "BTC資金費",
+      "state": "ok",
+      "stateLabel": "正常",
+      "updated": "2026-12-25",
+      "needOnOrAfter": "2026-12-24",
+      "unit": "qingfeng-okx-funding",
+      "ticket": "#562"
+    },
+    {
+      "id": "inst_slim",
+      "label": "法人面板",
+      "state": "ok",
+      "stateLabel": "正常",
+      "updated": "2026-12-24",
+      "needOnOrAfter": "2026-12-24",
+      "unit": "qingfeng-inst-slim",
+      "ticket": "#562"
+    },
+    {
+      "id": "disk_watermark",
+      "label": "磁碟水位",
+      "state": "red",
+      "stateLabel": "紅燈",
+      "updated": "2026-12-25",
+      "needOnOrAfter": null,
+      "ticket": "#571"
+    }
+  ]
 }

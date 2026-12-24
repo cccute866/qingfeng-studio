@@ -4321,17 +4321,27 @@ function tokyoLiveLooksDirty(obj){
   try{return /sk-[a-zA-Z0-9]|BEGIN [A-Z ]*PRIVATE KEY|cash_twd|equity_twd|"qty"\s*:/i.test(JSON.stringify(obj));}
   catch(e){return true;}
 }
+// T-147：raw.githubusercontent 若一直不回應（手機網路卡住），沒有時限的 fetch 會讓 load() 永遠等下去，
+// 頁首停在「更新 --」、交易室停在建置時烘進去的舊備援（12/25 06:58 截圖：資料停在 03:27）。每個網址最多等 TOKYO_LIVE_FETCH_MS。
+const TOKYO_LIVE_FETCH_MS=8000;
 async function fetchTokyoLiveJson(path){
   const rawBase="https://raw.githubusercontent.com/cccute866/qingfeng-studio/refs/heads/tokyo-live/";
-  const urls=[rawBase+path+"?t="+Date.now(), path+"?t="+Date.now()];
+  // raw 逾時或失敗時改走 GitHub API 的 raw 內容（同樣是 tokyo-live 分支、允許跨站讀取、不快取 7 天），最後才退回本站 live/ 舊檔。
+  const apiBase="https://api.github.com/repos/cccute866/qingfeng-studio/contents/";
+  const urls=[rawBase+path+"?t="+Date.now(), apiBase+path+"?ref=tokyo-live&t="+Date.now(), path+"?t="+Date.now()];
   for(const url of urls){
+    const ctl=(typeof AbortController==="function")?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),TOKYO_LIVE_FETCH_MS):null;
     try{
-      const r=await fetch(url,{cache:"no-store"});
+      const opt=ctl?{cache:"no-store",signal:ctl.signal}:{cache:"no-store"};
+      if(url.startsWith(apiBase)) opt.headers={Accept:"application/vnd.github.raw"};
+      const r=await fetch(url,opt);
       if(!r.ok) continue;
       const data=await r.json();
       if(!data||typeof data!=="object"||tokyoLiveLooksDirty(data)) continue;
       return data;
     }catch(e){}
+    finally{if(timer)clearTimeout(timer);}
   }
   return null;
 }
@@ -4387,7 +4397,7 @@ async function loadTokyoLiveAndPatch(){
     if(typeof animateTokyoValues==="function") animateTokyoValues(dash);
   }
 }
-async function load(){try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;D=await r.json();await loadTokyoLive();renderAll();if(histTab)loadHist();if((location.hash||"")==="#skills")openSkillsCatalog();}catch(e){console.warn("資料暫時讀不到，稍後重試");}}
+async function load(){try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;D=await r.json();renderAll();const tokyoChanged=await loadTokyoLive();if(tokyoChanged)renderAll();if(histTab)loadHist();if((location.hash||"")==="#skills")openSkillsCatalog();}catch(e){console.warn("資料暫時讀不到，稍後重試");}}
 buildTower();tick();load().then(()=>requestAnimationFrame(loop));
 setInterval(load,60000);setInterval(tick,30000);setInterval(()=>{if(!document.hidden&&typeof loadTokyoLiveAndPatch==="function")loadTokyoLiveAndPatch();},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
