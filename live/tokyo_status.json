@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "asOf": "2026-12-24T13:31:01+08:00",
+  "asOf": "2026-12-24T13:32:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 654,
+      "used_mib": 649,
       "total_mib": 955,
-      "available_mib": 301
+      "available_mib": 306
     },
-    "uptimeSec": 3452435,
+    "uptimeSec": 3452495,
     "serviceActive": true,
     "heartbeatAt": "2026-12-24T13:29:18+08:00",
-    "heartbeatAgeSec": 103,
+    "heartbeatAgeSec": 163,
     "runningCommit": "2499b96a3833",
     "deployedCommit": "2499b96a3833",
     "runningSince": "2026-12-23T22:13:08+08:00",
@@ -162,33 +162,33 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-24T13:30:41+08:00",
+      "startedAt": "2026-12-24T13:31:42+08:00",
       "nRestarts": 0,
       "label": "主機狀態",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-24T13:30:46+08:00",
+      "finishedAt": "2026-12-24T13:31:46+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-24T13:31:46+08:00",
+      "nextRunAt": "2026-12-24T13:32:46+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 13:31）"
+      "statusLabel": "已完成（下次 13:32）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-24T13:31:01+08:00",
+      "startedAt": "2026-12-24T13:32:01+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-24T13:30:16+08:00",
+      "finishedAt": "2026-12-24T13:31:14+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-24T13:31:16+08:00",
+      "nextRunAt": "2026-12-24T13:32:14+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 13:31）"
+      "statusLabel": "已完成（下次 13:32）"
     },
     {
       "name": "qingfeng-p22-cleanup",
