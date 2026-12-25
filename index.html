@@ -3,13 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0f16">
-<title>青鋒研發中心</title>
+<meta name="theme-color" content="#090e14">
+<title>青鋒研發中心 · 模擬交易</title>
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" href="assets/city_map.webp">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body class="mode-trade">
+<nav class="qf-nav" id="qf-nav" aria-label="主分頁">
+  <div class="qf-nav-inner">
+    <div class="qf-brand">
+      <span class="qf-mark" aria-hidden="true">QF</span>
+      <div class="qf-brand-txt">
+        <strong class="qf-title">青鋒交易</strong>
+        <span class="qf-upd" id="th-updated">讀取中…</span>
+      </div>
+    </div>
+    <div class="qf-tabs" role="tablist" aria-label="檢視切換">
+      <button type="button" class="qf-tab is-active" id="tab-trade" role="tab" aria-selected="true" data-mode="trade"><span>交易</span></button>
+      <button type="button" class="qf-tab" id="tab-studio" role="tab" aria-selected="false" data-mode="studio"><span>工作室</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="trade-shell" class="th-main" aria-live="polite">
+  <section class="th-hero" id="th-hero" aria-label="模擬交易總覽">
+    <div class="th-meta-bar">
+      <span class="th-badge-sim" id="th-disclaimer">模擬結果，非投資建議</span>
+      <div class="th-health is-loading" id="th-health" role="status">
+        <span class="th-dot" aria-hidden="true"></span>
+        <span class="th-health-txt" id="th-health-txt">主機檢查中…</span>
+      </div>
+    </div>
+    <p class="th-health-reason" id="th-health-reason" hidden></p>
+
+    <div class="th-kpi-grid" id="th-kpi-grid">
+      <article class="th-card th-kpi" id="th-kpi-tw">
+        <div class="th-kpi-head">
+          <span class="th-kpi-name">台股模擬</span>
+          <span class="th-kpi-pos" id="tw-pos">-- 檔</span>
+        </div>
+        <div class="th-kpi-val" id="tw-cum">--</div>
+        <div class="th-kpi-sub" id="tw-today">今日 --</div>
+        <div class="th-kpi-bench" id="tw-bench">同期 0050 --</div>
+      </article>
+      <article class="th-card th-kpi" id="th-kpi-crypto">
+        <div class="th-kpi-head">
+          <span class="th-kpi-name">幣圈模擬</span>
+          <span class="th-kpi-pos" id="cr-pos">-- 檔</span>
+        </div>
+        <div class="th-kpi-val" id="cr-cum">--</div>
+        <div class="th-kpi-sub" id="cr-today">今日 --</div>
+        <div class="th-kpi-bench" id="cr-bench">同期 BTC --</div>
+      </article>
+    </div>
+
+    <div class="th-strip" id="th-strip">
+      <span>總持倉 <b id="st-total-pos">--</b></span>
+      <span>已平倉 <b id="st-closed">--</b></span>
+      <span>今日成交 <b id="st-today-fills">--</b></span>
+      <span id="st-mtx-wrap">台指期 <b id="st-mtx">--</b></span>
+    </div>
+
+    <div class="th-card th-chart-card" id="th-chart-card">
+      <div class="th-chart-head">
+        <span class="th-chart-title">近 14 日累計報酬對照</span>
+        <span class="th-chart-since" id="th-since">起算 2026-10-29</span>
+      </div>
+      <div class="th-chart-box" id="th-chart-box" aria-label="模擬報酬與基準走勢圖"></div>
+      <div class="th-legend">
+        <span><i class="lg-tw"></i>台股</span>
+        <span><i class="lg-0050"></i>0050</span>
+        <span><i class="lg-cr"></i>幣圈</span>
+        <span><i class="lg-btc"></i>BTC</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="th-section" id="sec-positions" aria-label="目前持倉">
+    <div class="th-sec-head">
+      <h2>目前持倉</h2>
+      <span class="th-sec-meta" id="pos-meta">依策略彙總</span>
+    </div>
+    <div class="th-card th-table-wrap" id="th-positions"></div>
+    <p class="th-privacy-note" id="th-privacy-note">公開站依規定（#245）不顯示個股代號、成本與現價。</p>
+    <a class="th-cta" id="th-private-link" href="https://qingfeng-tokyo.tail95caa5.ts.net/" target="_blank" rel="noopener noreferrer">
+      <span>查看逐檔持倉明細（代號・成本・現價）· 私人頁</span>
+    </a>
+  </section>
+
+  <section class="th-section" id="sec-fills" aria-label="最近成交">
+    <div class="th-sec-head">
+      <h2>最近成交</h2>
+      <span class="th-sec-meta" id="fills-meta">近 5 個成交日</span>
+    </div>
+    <div class="th-card" id="th-fills"></div>
+  </section>
+
+  <section class="th-section" id="sec-signals" aria-label="明日與下次進場訊號">
+    <div class="th-sec-head">
+      <h2>下次進場訊號</h2>
+      <span class="th-sec-meta" id="sig-meta">待成交掛單</span>
+    </div>
+    <div class="th-card th-sig-card" id="th-signals"></div>
+  </section>
+
+  <section class="th-section" id="sec-strategies" aria-label="策略排行">
+    <div class="th-sec-head">
+      <h2>策略排行</h2>
+      <span class="th-sec-meta">主模擬帳</span>
+    </div>
+    <div class="th-card th-table-wrap" id="th-main-strategies"></div>
+
+    <div class="th-sec-head th-subhead">
+      <h3>影子帳候選前 6 名</h3>
+      <span class="th-tag-obs">觀察中</span>
+    </div>
+    <div class="th-card th-table-wrap" id="th-shadow-strategies"></div>
+  </section>
+
+  <footer class="th-foot">
+    <span>模擬結果，非投資建議 · 起算日 2026-10-29 · 時間皆為台北時間</span>
+  </footer>
+</main>
+
+<div id="studio-shell" hidden>
 <div id="usage-banner" class="usage-banner" hidden role="status" aria-live="polite"></div>
 <header class="top">
   <div class="brand">
@@ -27,7 +144,7 @@
     <!-- 城市落地頁 -->
     <section class="view view-city" id="view-city">
       <div class="city">
-        <img class="city-img" src="assets/city_map.webp" width="1600" height="1000" alt="夜景城市地圖，青鋒大樓位於中央">
+        <img class="city-img" data-src="assets/city_map.webp" width="1600" height="1000" alt="夜景城市地圖，青鋒大樓位於中央">
         <button type="button" class="tower-hit" id="enter-tower" aria-label="進入青鋒大樓">
           <span class="th-glow"></span>
           <span class="th-label">青鋒大樓<span>點擊進入</span></span>
@@ -46,7 +163,7 @@
         </div>
       </div>
       <div class="tower-xray" id="tower-xray">
-        <img class="tower-img" id="tower-img" src="assets/tower.webp" width="900" height="1800" alt="青鋒大樓外觀">
+        <img class="tower-img" id="tower-img" data-src="assets/tower.webp" width="900" height="1800" alt="青鋒大樓外觀">
         <div class="bands" id="bands" role="list"></div>
       </div>
     </section>
@@ -83,9 +200,13 @@
   <button class="close" id="close" aria-label="關閉">關閉</button>
   <div id="sheetbody"></div>
 </div>
+</div>
+<template id="studio-scripts" data-lazy="1">
 <script src="assets/office_scene.js"></script>
 <script src="roster.js"></script>
 <script src="iso_states.js"></script>
 <script src="app.js"></script>
+</template>
+<script src="home.js"></script>
 </body>
 </html>
