@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "asOf": "2026-12-28T17:37:00+08:00",
+  "asOf": "2026-12-28T17:49:00+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 626,
+      "used_mib": 517,
       "total_mib": 955,
-      "available_mib": 329
+      "available_mib": 438
     },
-    "uptimeSec": 3812794,
+    "uptimeSec": 3813513,
     "serviceActive": true,
-    "heartbeatAt": "2026-12-28T17:36:50+08:00",
+    "heartbeatAt": "2026-12-28T17:48:50+08:00",
     "heartbeatAgeSec": 10,
     "runningCommit": "2499b96a3833",
     "deployedCommit": "2499b96a3833",
@@ -28,7 +28,7 @@
       "state": "running",
       "stateLabel": "運行中",
       "lastQuoteAt": "2026-12-28T13:29:32+08:00",
-      "lastHeartbeatAt": "2026-12-28T17:36:50+08:00",
+      "lastHeartbeatAt": "2026-12-28T17:48:50+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2026-12-28T17:36:48+08:00",
-      "lastHeartbeatAt": "2026-12-28T17:36:50+08:00",
+      "lastQuoteAt": "2026-12-28T17:48:48+08:00",
+      "lastHeartbeatAt": "2026-12-28T17:48:50+08:00",
       "todayGaps": 0
     }
   },
@@ -136,10 +136,11 @@
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-28T14:14:34+08:00",
+      "finishedAt": "2026-12-28T17:46:21+08:00",
       "timerActive": true,
+      "nextRunAt": "2026-12-29T14:10:57+08:00",
       "status": "ok",
-      "statusLabel": "已完成"
+      "statusLabel": "已完成（下次 12/29 14:10）"
     },
     {
       "name": "qingfeng-dailybars-crypto",
@@ -161,33 +162,33 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2026-12-28T17:37:00+08:00",
+      "startedAt": "2026-12-28T17:48:13+08:00",
       "nRestarts": 0,
       "label": "主機狀態",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-28T17:36:10+08:00",
+      "finishedAt": "2026-12-28T17:48:17+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-28T17:37:10+08:00",
+      "nextRunAt": "2026-12-28T17:49:17+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 17:37）"
+      "statusLabel": "已完成（下次 17:49）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2026-12-28T17:37:00+08:00",
+      "startedAt": "2026-12-28T17:49:00+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2026-12-28T17:36:18+08:00",
+      "finishedAt": "2026-12-28T17:48:13+08:00",
       "timerActive": true,
-      "nextRunAt": "2026-12-28T17:37:18+08:00",
+      "nextRunAt": "2026-12-28T17:49:13+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 17:37）"
+      "statusLabel": "已完成（下次 17:49）"
     },
     {
       "name": "qingfeng-p22-cleanup",
