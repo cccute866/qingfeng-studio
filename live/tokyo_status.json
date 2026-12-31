@@ -1,34 +1,34 @@
 {
   "schema": 1,
-  "asOf": "2027-01-01T05:19:02+08:00",
+  "asOf": "2027-01-01T05:20:02+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 523,
+      "used_mib": 496,
       "total_mib": 955,
-      "available_mib": 432
+      "available_mib": 459
     },
-    "uptimeSec": 4114116,
-    "serviceActive": false,
-    "heartbeatAt": "2027-01-01T05:18:51+08:00",
-    "heartbeatAgeSec": 11,
-    "runningCommit": "2499b96a3833",
+    "uptimeSec": 4114175,
+    "serviceActive": true,
+    "heartbeatAt": "2027-01-01T05:19:57+08:00",
+    "heartbeatAgeSec": 5,
+    "runningCommit": "a3b2d08b4ee0",
     "deployedCommit": "a3b2d08b4ee0",
-    "runningSince": "2026-12-30T14:23:41+08:00",
-    "versionMatch": false,
-    "versionLabel": "未生效／新舊混跑"
+    "runningSince": "2027-01-01T05:19:50+08:00",
+    "versionMatch": true,
+    "versionLabel": "一致"
   },
   "markets": {
     "tw": {
       "id": "tw",
       "name": "台股",
-      "state": "stopped",
-      "stateLabel": "已停止",
+      "state": "running",
+      "stateLabel": "運行中",
       "lastQuoteAt": null,
-      "lastHeartbeatAt": "2027-01-01T05:18:51+08:00",
+      "lastHeartbeatAt": "2027-01-01T05:19:57+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -52,10 +52,10 @@
     "crypto": {
       "id": "crypto",
       "name": "幣圈",
-      "state": "stopped",
-      "stateLabel": "已停止",
-      "lastQuoteAt": "2027-01-01T05:18:49+08:00",
-      "lastHeartbeatAt": "2027-01-01T05:18:51+08:00",
+      "state": "running",
+      "stateLabel": "運行中",
+      "lastQuoteAt": "2027-01-01T05:19:51+08:00",
+      "lastHeartbeatAt": "2027-01-01T05:19:57+08:00",
       "todayGaps": 0
     }
   },
@@ -64,15 +64,15 @@
     {
       "name": "qingfeng-intraday",
       "id": "qingfeng-intraday",
-      "active": false,
-      "startedAt": "2026-12-30T14:23:41+08:00",
+      "active": true,
+      "startedAt": "2027-01-01T05:19:50+08:00",
       "nRestarts": 0,
       "label": "盤中交易",
       "type": "simple",
       "result": "success",
       "execMainStatus": 0,
-      "status": "fail",
-      "statusLabel": "未在跑"
+      "status": "ok",
+      "statusLabel": "在跑"
     },
     {
       "name": "qingfeng-tgbot",
@@ -162,33 +162,33 @@
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2027-01-01T05:18:57+08:00",
+      "startedAt": "2027-01-01T05:19:58+08:00",
       "nRestarts": 0,
       "label": "主機狀態",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-01T05:19:02+08:00",
+      "finishedAt": "2027-01-01T05:20:04+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-01T05:20:02+08:00",
+      "nextRunAt": "2027-01-01T05:21:04+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 05:20）"
+      "statusLabel": "已完成（下次 05:21）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2027-01-01T05:19:02+08:00",
+      "startedAt": "2027-01-01T05:20:01+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-01T05:18:14+08:00",
+      "finishedAt": "2027-01-01T05:19:14+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-01T05:19:14+08:00",
+      "nextRunAt": "2027-01-01T05:20:14+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 05:19）"
+      "statusLabel": "已完成（下次 05:20）"
     },
     {
       "name": "qingfeng-p22-cleanup",
