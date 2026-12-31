@@ -165,7 +165,7 @@
     const d1 = String(curve[curve.length - 1].date || "").slice(5).replace("-", "/");
     const labels = '<text x="' + padL + '" y="' + (H - 3) + '" fill="#8fa3b8" font-size="9">' + esc(d0) + '</text>'
       + '<text x="' + (W - padR) + '" y="' + (H - 3) + '" text-anchor="end" fill="#8fa3b8" font-size="9">' + esc(d1) + '</text>';
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="近 14 日模擬報酬對照">' + grid + paths + labels + '</svg>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="起算以來模擬報酬對照">' + grid + paths + labels + '</svg>';
   }
 
   function renderHome(data){
