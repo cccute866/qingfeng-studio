@@ -1271,7 +1271,10 @@ function dueStatus(due){
   const d=/^(\d{1,2})\/(\d{1,2})$/.exec(due);
   if(d){
     const tp=tpNow(); const y=tp.getUTCFullYear();
-    const dueMs=Date.UTC(y,+d[1]-1,+d[2],16,0); // 約台北日終
+    const base=Date.UTC(y,tp.getUTCMonth(),tp.getUTCDate(),16,0);
+    const dueMs=[y-1,y,y+1].map(yy=>Date.UTC(yy,+d[1]-1,+d[2],16,0))
+      .filter(ms=>new Date(ms).getUTCMonth()===+d[1]-1)
+      .sort((a,b)=>Math.abs(a-base)-Math.abs(b-base))[0]; // 約台北日終，取最近的跨年日期
     const left=dueMs-Date.now();
     if(left<-864e5) return {lite:"red", text:due+" 已過", cls:"over"};
     if(left<864e5) return {lite:"yellow", text:due+" · 今天", cls:"soon"};
