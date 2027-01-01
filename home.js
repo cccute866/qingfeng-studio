@@ -310,6 +310,65 @@
     }
   }
 
+  function fmtMd(iso){
+    const t = String(iso || "");
+    if(t.length < 10) return t;
+    return Number(t.slice(5, 7)) + "/" + Number(t.slice(8, 10));
+  }
+
+  function renderShadowResearch(sr){
+    const el = $("#th-shadow-research");
+    if(!el) return;
+    if(!sr || !Array.isArray(sr.books) || !sr.books.length){
+      el.innerHTML = '<div class="th-card"><div class="th-empty">影子帳資料缺</div></div>';
+      return;
+    }
+    const disc = $("#sr-disclaimer");
+    if(disc && sr.disclaimer) disc.textContent = sr.disclaimer;
+    const books = sr.books.map(b => {
+      const rows = (Array.isArray(b.orders) ? b.orders : []).map((o, i, arr) => {
+        const label = o.label || "缺";
+        // 公開站不列個股代號，多筆台股個股名稱相同；同一本帳內依預定單順序編號，方便逐筆對照數量。
+        let tag = "";
+        if(label === "台股個股"){
+          const total = arr.filter(x => (x.label || "缺") === "台股個股").length;
+          const nth = arr.slice(0, i + 1).filter(x => (x.label || "缺") === "台股個股").length;
+          if(total > 1) tag = ' <small class="sr-n">' + "第" + nth + "筆" + '</small>';
+        }
+        return '<li class="sr-order"><span class="sr-side">' + esc(o.side || "買") + '</span>'
+        + '<span class="sr-label">' + esc(label) + tag + '</span>'
+        + '<span class="sr-qty">' + esc(o.qtyText == null ? "缺" : o.qtyText) + ' <small>' + esc(o.unit || "") + '</small></span></li>';
+      }).join("");
+      return '<article class="th-card sr-book">'
+        + '<div class="sr-book-head"><span class="sr-book-id">' + esc(b.id) + '</span>'
+        + '<span class="th-pill">起始 ' + esc(b.capitalWan == null ? "缺" : b.capitalWan) + ' 萬</span></div>'
+        + '<div class="sr-book-sub">' + esc(fmtMd(b.startDate)) + ' 預定單，共 ' + esc((b.orders || []).length) + ' 筆</div>'
+        + '<ul class="sr-orders">' + rows + '</ul>'
+        + '</article>';
+    }).join("");
+    const r = sr.research || {};
+    const v = x => esc(x == null ? "缺" : x);
+    const research = '<article class="th-card sr-research">'
+      + '<h3 class="sr-h3">今日研究</h3>'
+      + '<div class="sr-cmp"><div class="sr-cmp-title">' + v(r.dcaPeriod) + ' 每月定投期末</div>'
+      + '<div class="sr-cmp-row"><span>' + v(r.variantLabel) + '</span><b>' + v(r.dcaVt22Wan) + ' 萬</b></div>'
+      + '<div class="sr-cmp-row"><span>0050</span><b>' + v(r.dca0050Wan) + ' 萬</b></div></div>'
+      + '<div class="sr-cmp"><div class="sr-cmp-title">' + v(r.longPeriod) + ' 年化報酬</div>'
+      + '<div class="sr-cmp-row"><span>' + v(r.variantLabel) + '</span><b>+' + v(r.longVt22Pct) + '%</b></div>'
+      + '<div class="sr-cmp-row"><span>0050</span><b>+' + v(r.long0050Pct) + '%</b></div></div>'
+      + '<div class="sr-cmp"><div class="sr-cmp-title">' + v(r.costPeriod) + ' 成本拖累（年化）</div>'
+      + '<div class="sr-cmp-row"><span>總拖累</span><b>' + v(r.costDragPp) + ' 個百分點</b></div>'
+      + '<div class="sr-cmp-row"><span>其中融資</span><b>' + v(r.costFinancingPp) + ' 個百分點</b></div></div>'
+      + '</article>';
+    const srcs = Array.isArray(sr.sources) ? sr.sources : [];
+    el.innerHTML = '<p class="sr-lead">四本影子帳各 ' + esc((sr.books[0] || {}).capitalWan == null ? "缺" : sr.books[0].capitalWan) + ' 萬，' + esc(fmtMd((sr.books[0] || {}).startDate)) + ' 開盤開始建倉。</p>'
+      + '<div class="sr-books">' + books + '</div>'
+      + research
+      + (sr.privacyNote ? '<p class="th-privacy-note">' + esc(sr.privacyNote) + '</p>' : '')
+      + (srcs.length ? '<p class="sr-src">出處：' + srcs.map(x => esc(x).replace(/\//g, "/<wbr>")).join("、") + '</p>' : '')
+      + '<p class="sr-disc">' + esc(sr.disclaimer || "模擬結果，非投資建議") + '</p>';
+  }
+
   async function fetchWithTimeout(url, ms){
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
     const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
@@ -353,6 +412,7 @@
       if(!r.ok) return;
       const d = await r.json();
       renderHome(d);
+      renderShadowResearch(d.shadowResearch);
       refreshTokyoHealth();
     }catch(e){
       console.warn("trade_home 讀取失敗", e);
