@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "asOf": "2027-01-02T18:00:00+08:00",
+  "asOf": "2027-01-02T18:01:00+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 600,
+      "used_mib": 598,
       "total_mib": 955,
-      "available_mib": 355
+      "available_mib": 357
     },
-    "uptimeSec": 4246174,
+    "uptimeSec": 4246233,
     "serviceActive": true,
-    "heartbeatAt": "2027-01-02T17:59:54+08:00",
+    "heartbeatAt": "2027-01-02T18:00:54+08:00",
     "heartbeatAgeSec": 6,
     "runningCommit": "a3b2d08b4ee0",
     "deployedCommit": "404eaf5338e9",
@@ -28,7 +28,7 @@
       "state": "running",
       "stateLabel": "運行中",
       "lastQuoteAt": null,
-      "lastHeartbeatAt": "2027-01-02T17:59:54+08:00",
+      "lastHeartbeatAt": "2027-01-02T18:00:54+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2027-01-02T17:59:51+08:00",
-      "lastHeartbeatAt": "2027-01-02T17:59:54+08:00",
+      "lastQuoteAt": "2027-01-02T18:00:51+08:00",
+      "lastHeartbeatAt": "2027-01-02T18:00:54+08:00",
       "todayGaps": 0
     }
   },
@@ -168,27 +168,27 @@
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-02T17:59:10+08:00",
+      "finishedAt": "2027-01-02T18:00:12+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T18:00:10+08:00",
+      "nextRunAt": "2027-01-02T18:01:12+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 18:00）"
+      "statusLabel": "已完成（下次 18:01）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2027-01-02T18:00:00+08:00",
+      "startedAt": "2027-01-02T18:01:00+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-02T17:59:14+08:00",
+      "finishedAt": "2027-01-02T18:00:16+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T18:00:14+08:00",
+      "nextRunAt": "2027-01-02T18:01:16+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 18:00）"
+      "statusLabel": "已完成（下次 18:01）"
     },
     {
       "name": "qingfeng-p22-cleanup",
