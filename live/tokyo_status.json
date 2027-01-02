@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "asOf": "2027-01-02T07:42:00+08:00",
+  "asOf": "2027-01-02T08:29:01+08:00",
   "timezone": "Asia/Taipei",
   "host": {
     "name": "qingfeng-tokyo",
     "region": "東京",
     "mode": "live",
     "memory": {
-      "used_mib": 586,
+      "used_mib": 595,
       "total_mib": 955,
-      "available_mib": 369
+      "available_mib": 360
     },
-    "uptimeSec": 4209094,
+    "uptimeSec": 4211914,
     "serviceActive": true,
-    "heartbeatAt": "2027-01-02T07:41:53+08:00",
-    "heartbeatAgeSec": 7,
+    "heartbeatAt": "2027-01-02T08:28:55+08:00",
+    "heartbeatAgeSec": 6,
     "runningCommit": "a3b2d08b4ee0",
     "deployedCommit": "b2926066b575",
     "runningSince": "2027-01-01T05:19:50+08:00",
@@ -28,7 +28,7 @@
       "state": "running",
       "stateLabel": "運行中",
       "lastQuoteAt": null,
-      "lastHeartbeatAt": "2027-01-02T07:41:53+08:00",
+      "lastHeartbeatAt": "2027-01-02T08:28:55+08:00",
       "todayGaps": 0
     },
     "us": {
@@ -54,8 +54,8 @@
       "name": "幣圈",
       "state": "running",
       "stateLabel": "運行中",
-      "lastQuoteAt": "2027-01-02T07:41:51+08:00",
-      "lastHeartbeatAt": "2027-01-02T07:41:53+08:00",
+      "lastQuoteAt": "2027-01-02T08:28:51+08:00",
+      "lastHeartbeatAt": "2027-01-02T08:28:55+08:00",
       "todayGaps": 0
     }
   },
@@ -146,49 +146,49 @@
       "name": "qingfeng-dailybars-crypto",
       "id": "qingfeng-dailybars-crypto",
       "active": false,
-      "startedAt": "2027-01-01T08:05:53+08:00",
+      "startedAt": "2027-01-02T08:05:35+08:00",
       "nRestarts": 0,
       "label": "幣圈日K",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-01T08:07:07+08:00",
+      "finishedAt": "2027-01-02T08:07:11+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T08:05:31+08:00",
+      "nextRunAt": "2027-01-03T08:05:02+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 08:05）"
+      "statusLabel": "已完成（下次 1/3 08:05）"
     },
     {
       "name": "qingfeng-tokyo-status",
       "id": "qingfeng-tokyo-status",
       "active": false,
-      "startedAt": "2027-01-02T07:41:11+08:00",
+      "startedAt": "2027-01-02T08:28:50+08:00",
       "nRestarts": 0,
       "label": "主機狀態",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-02T07:41:15+08:00",
+      "finishedAt": "2027-01-02T08:28:56+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T07:42:15+08:00",
+      "nextRunAt": "2027-01-02T08:29:56+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 07:42）"
+      "statusLabel": "已完成（下次 08:29）"
     },
     {
       "name": "qingfeng-tokyo-site-push",
       "id": "qingfeng-tokyo-site-push",
       "active": false,
-      "startedAt": "2027-01-02T07:42:00+08:00",
+      "startedAt": "2027-01-02T08:29:01+08:00",
       "nRestarts": 0,
       "label": "網站更新",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-02T07:41:13+08:00",
+      "finishedAt": "2027-01-02T08:28:14+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T07:42:13+08:00",
+      "nextRunAt": "2027-01-02T08:29:14+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 07:42）"
+      "statusLabel": "已完成（下次 08:29）"
     },
     {
       "name": "qingfeng-p22-cleanup",
@@ -223,17 +223,17 @@
       "name": "qingfeng-okx-funding",
       "id": "qingfeng-okx-funding",
       "active": false,
-      "startedAt": "2027-01-02T00:05:54+08:00",
+      "startedAt": "2027-01-02T08:06:04+08:00",
       "nRestarts": 0,
       "label": "資金費率",
       "type": "oneshot",
       "result": "success",
       "execMainStatus": 0,
-      "finishedAt": "2027-01-02T00:05:54+08:00",
+      "finishedAt": "2027-01-02T08:06:07+08:00",
       "timerActive": true,
-      "nextRunAt": "2027-01-02T08:06:03+08:00",
+      "nextRunAt": "2027-01-02T16:05:08+08:00",
       "status": "ok",
-      "statusLabel": "已完成（下次 08:06）"
+      "statusLabel": "已完成（下次 16:05）"
     },
     {
       "name": "qingfeng-inst-slim",
